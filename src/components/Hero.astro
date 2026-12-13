@@ -37,10 +37,15 @@ const isZh = lang === 'zh';
         {isZh ? 'Trapar Waves 模板' : 'Trapar Waves Templates'}
       </h1>
       <p class="mt-5 text-lg text-white/85 sm:text-xl max-w-2xl leading-relaxed">
-        {isZh
-          ? '精心打造的项目模板集合，覆盖 React、Vue、CLI 和 LLM 开发场景。开箱即用，快速启动你的下一个项目。'
-          : 'Carefully crafted project templates for React, Vue, CLI, and LLM development. Production-ready, start building in seconds.'
-        }
+        <span class="block text-xl font-semibold text-white sm:text-2xl font-display">
+          {isZh ? '乘上 trapar 波的项目模板。' : 'Project templates that ride the trapar.'}
+        </span>
+        <span class="mt-2 block text-base text-white/80 sm:text-lg">
+          {isZh
+            ? '基于 Rstack 生态、精心打造的 React、Vue、CLI 与 LLM 项目模板。'
+            : 'Carefully crafted React, Vue, CLI, and LLM project templates on the Rstack ecosystem.'
+          }
+        </span>
       </p>
 
       <!-- CTAs -->

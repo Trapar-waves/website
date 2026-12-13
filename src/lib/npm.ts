@@ -28,3 +28,24 @@ export async function fetchNpmDownloads(packageName: string): Promise<NpmStats |
     return null;
   }
 }
+
+export async function fetchNpmVersion(packageName: string): Promise<string | null> {
+  try {
+    const response = await fetch(`https://registry.npmjs.org/${encodeURIComponent(packageName)}/latest`, {
+      headers: {
+        'User-Agent': 'trapar-waves-website',
+      },
+    });
+
+    if (!response.ok) {
+      console.warn(`Failed to fetch npm version for ${packageName}: ${response.status}`);
+      return null;
+    }
+
+    const data = await response.json();
+    return typeof data.version === 'string' ? data.version : null;
+  } catch (error) {
+    console.warn(`Error fetching npm version for ${packageName}:`, error);
+    return null;
+  }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trapar-waves.github.io/website/sitemap-index.xml

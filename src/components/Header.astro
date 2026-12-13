@@ -1,29 +1,41 @@
 ---
+import Logo from './Logo.astro';
+import { linkPath, switchLangPath } from '../lib/site';
+
 interface Props {
   lang?: 'en' | 'zh';
 }
 
 const { lang = 'en' } = Astro.props;
 const isZh = lang === 'zh';
+
+const homePath = linkPath(isZh ? '/zh/' : '/');
+const navLinks = [
+  { href: `${homePath}#templates`, label: isZh ? '模板' : 'Templates' },
+  { href: linkPath(isZh ? '/zh/docs/' : '/docs/'), label: isZh ? '文档' : 'Docs' },
+];
+const switchHref = switchLangPath(Astro.url.pathname);
 ---
 
 <header id="site-header" class="sticky top-0 z-50 backdrop-blur-md transition-shadow duration-300 motion-reduce:transition-none" style="background-color: oklch(from var(--color-surface) l c h / 0.85); border-bottom: 1px solid var(--color-surface-border);">
   <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-    <a href={isZh ? `${import.meta.env.BASE_URL}/zh` : import.meta.env.BASE_URL} class="flex items-center gap-3 group">
-      <img
-        src="https://github.com/Trapar-waves.png"
-        alt="Trapar Waves"
-        class="h-8 w-8 rounded-full"
-        loading="eager"
-        width="32"
-        height="32"
-      />
+    <a href={homePath} class="flex items-center gap-3 group">
+      <Logo class="h-8 w-8 text-primary" />
       <span class="text-xl font-bold">Trapar Waves</span>
       <span aria-hidden="true" class="h-2 w-2 rounded-full bg-gradient-to-br from-primary to-accent-pink opacity-0 group-hover:opacity-100 transition-opacity duration-300 motion-reduce:transition-none"></span>
     </a>
 
     <!-- Desktop nav -->
     <nav class="hidden md:flex items-center gap-5">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="relative text-sm transition-colors motion-reduce:transition-none hover:opacity-80"
+          style="color: var(--color-text-secondary);"
+        >
+          {link.label}
+        </a>
+      ))}
       <a
         href="https://github.com/Trapar-waves"
         target="_blank"
@@ -34,7 +46,8 @@ const isZh = lang === 'zh';
         GitHub
       </a>
       <a
-        href={isZh ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/zh`}
+        href={switchHref}
+        hreflang={isZh ? 'en' : 'zh'}
         class="relative text-sm transition-colors motion-reduce:transition-none hover:opacity-80"
         style="color: var(--color-text-secondary);"
       >
@@ -96,6 +109,15 @@ const isZh = lang === 'zh';
   <!-- Mobile menu drawer -->
   <div id="mobile-menu" class="md:hidden hidden backdrop-blur-md" style="border-top: 1px solid var(--color-surface-border); background-color: oklch(from var(--color-surface) l c h / 0.95);">
     <nav class="flex flex-col px-4 py-4 gap-2">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-sm transition-colors motion-reduce:transition-none hover:opacity-80 py-2 min-h-[44px] flex items-center"
+          style="color: var(--color-text-secondary);"
+        >
+          {link.label}
+        </a>
+      ))}
       <a
         href="https://github.com/Trapar-waves"
         target="_blank"
@@ -106,7 +128,8 @@ const isZh = lang === 'zh';
         GitHub
       </a>
       <a
-        href={isZh ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/zh`}
+        href={switchHref}
+        hreflang={isZh ? 'en' : 'zh'}
         class="text-sm transition-colors motion-reduce:transition-none hover:opacity-80 py-2 min-h-[44px] flex items-center"
         style="color: var(--color-text-secondary);"
       >

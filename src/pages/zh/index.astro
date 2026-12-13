@@ -2,6 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Hero from '../../components/Hero.astro';
+import WhyTraparWaves from '../../components/WhyTraparWaves.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
 import CategoryFilter from '../../components/CategoryFilter.astro';
 import TemplateCard from '../../components/TemplateCard.astro';
 import Footer from '../../components/Footer.astro';
@@ -9,11 +11,22 @@ import { fetchTemplatesWithData, calculateHeroStats } from '../../lib/data';
 
 const templatesWithData = await fetchTemplatesWithData();
 const { totalTemplates, totalStars, totalDownloads } = calculateHeroStats(templatesWithData);
+
+const description = '基于 Rstack 生态、精心打造的 React、Vue、CLI 与 LLM 项目模板。';
 ---
 
-<Layout title="Trapar Waves 模板" lang="zh">
+<Layout
+  title="Trapar Waves — 乘上 trapar 波的项目模板"
+  description={description}
+  lang="zh"
+  isHome
+  skipTarget="#templates"
+>
   <Header lang="zh" />
   <Hero lang="zh" totalTemplates={totalTemplates} totalStars={totalStars} totalDownloads={totalDownloads} />
+
+  <WhyTraparWaves lang="zh" />
+  <HowItWorks lang="zh" />
 
   <main id="templates" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="mb-8">

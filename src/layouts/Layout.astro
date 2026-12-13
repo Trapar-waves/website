@@ -1,25 +1,59 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import { SITE_NAME, assetUrl, canonicalUrl, langFromPath, linkPath, switchLangPath } from '../lib/site';
+import type { Lang } from '../lib/format';
 
 interface Props {
   title: string;
-  lang?: 'en' | 'zh';
+  lang?: Lang;
   description?: string;
+  /** Site-relative OG image path, e.g. `/og/og-react-tailwind.png`. */
   image?: string;
+  /** Opt a page out of search indexing (used by the 404 page). */
+  noindex?: boolean;
+  /** Emit the site-level `WebSite` structured data (home pages only). */
+  isHome?: boolean;
+  /** Anchor the skip-link points at. */
+  skipTarget?: string;
 }
 
 const {
   title,
   lang = 'en',
   description = lang === 'zh'
-    ? '现代项目模板集合，涵盖 React、Vue、CLI 和 LLM 开发，帮助开发者快速启动高质量项目。'
-    : 'Modern project templates for React, Vue, CLI, and LLM development. Bootstrap high-quality projects in seconds.',
-  image = '/og-default.png',
+    ? '基于 Rstack 生态、精心打造的 React、Vue、CLI 与 LLM 项目模板。'
+    : 'Carefully crafted React, Vue, CLI, and LLM project templates on the Rstack ecosystem.',
+  image = '/og/og-default.png',
+  noindex = false,
+  isHome = false,
+  skipTarget = '#main',
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const imageURL = new URL(image, Astro.site);
+const { pathname } = Astro.url;
+const isZh = langFromPath(pathname) === 'zh';
+const canonical = canonicalUrl(pathname);
+const imageUrl = assetUrl(image);
+
+const enPath = isZh ? switchLangPath(pathname) : pathname;
+const zhPath = isZh ? pathname : switchLangPath(pathname);
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_NAME,
+  url: assetUrl('/'),
+  logo: assetUrl('/icon-512.png'),
+  description,
+};
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  url: assetUrl('/'),
+  inLanguage: ['en', 'zh'],
+};
 ---
 
 <!doctype html>
@@ -28,38 +62,47 @@ const imageURL = new URL(image, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
-    <link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL}/favicon.png`} />
-    <link rel="canonical" href={canonicalURL} />
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow'} />
+    <link rel="canonical" href={canonical} />
+
+    <link rel="icon" type="image/svg+xml" href={linkPath('/favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={linkPath('/favicon-32.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={linkPath('/apple-touch-icon.png')} />
+    <link rel="manifest" href={linkPath('/manifest.webmanifest')} />
+
+    <link rel="alternate" hreflang="en" href={canonicalUrl(enPath)} />
+    <link rel="alternate" hreflang="zh" href={canonicalUrl(zhPath)} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl(enPath)} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={imageURL} />
-    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE_NAME} — ${title}`} />
+    <meta property="og:locale" content={isZh ? 'zh_CN' : 'en_US'} />
+    <meta property="og:locale:alternate" content={isZh ? 'en_US' : 'zh_CN'} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={imageURL} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={`${SITE_NAME} — ${title}`} />
 
-    <!-- JSON-LD -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Trapar Waves",
-      "url": Astro.site,
-      "logo": new URL(`${import.meta.env.BASE_URL}/favicon.png`, Astro.site),
-      "description": description,
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(website)} />}
 
     <title>{title}</title>
     <ClientRouter />
   </head>
   <body class="min-h-screen font-sans antialiased" style="background-color: var(--color-surface); color: var(--color-text-primary);">
-    <a href="#templates" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-white focus:shadow-lg">
+    <a href={skipTarget} class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-white focus:shadow-lg">
       {lang === 'zh' ? '跳到内容' : 'Skip to content'}
     </a>
     <slot />

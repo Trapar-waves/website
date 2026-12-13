@@ -1,0 +1,52 @@
+---
+import { linkPath } from '../lib/site';
+
+interface Props {
+  lang?: 'en' | 'zh';
+}
+
+const { lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+
+const steps = isZh
+  ? [
+      { title: '运行脚手架命令', body: '在任意空目录中执行 pnpm create trapar-waves。' },
+      { title: '回答两个问题', body: '输入项目名，再用方向键挑选一个模板。' },
+      { title: 'npm registry 拉取', body: 'CLI 从 registry 下载所选模板的最新 tarball，在本地解包完成。' },
+    ]
+  : [
+      { title: 'Run the scaffolder', body: 'Execute pnpm create trapar-waves inside any empty directory.' },
+      { title: 'Answer two questions', body: 'Name your project, then pick a template with the arrow keys.' },
+      { title: 'Tarball from the registry', body: 'The CLI downloads the latest tarball of that template from the npm registry and unpacks it locally.' },
+    ];
+
+const docsHref = linkPath(isZh ? '/zh/docs/' : '/docs/');
+---
+
+<section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+  <h2 class="text-2xl font-semibold tracking-tight font-display sm:text-3xl">
+    {isZh ? '工作方式' : 'How it works'}
+  </h2>
+  <ol class="mt-6 grid gap-4 sm:grid-cols-3">
+    {steps.map((step, index) => (
+      <li
+        class="rounded-lg p-6"
+        style="background-color: var(--color-surface-alt); border: 1px solid var(--color-surface-border);"
+      >
+        <span class="text-xs font-mono font-semibold text-primary">0{index + 1}</span>
+        <h3 class="mt-2 text-base font-semibold">{step.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed" style="color: var(--color-text-secondary);">{step.body}</p>
+      </li>
+    ))}
+  </ol>
+  <a
+    href={docsHref}
+    class="mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-sm transition-all duration-200 motion-reduce:transition-none hover:scale-[1.02] active:scale-[0.98] motion-reduce:hover:scale-100"
+    style="background-color: var(--color-primary); color: #ffffff;"
+  >
+    {isZh ? '阅读文档' : 'Read the docs'}
+    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  </a>
+</section>

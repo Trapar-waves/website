@@ -1,0 +1,194 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import TemplateCard from './TemplateCard.astro';
+import { templates, categories } from '../data/templates';
+import { assetUrl, linkPath } from '../lib/site';
+import { formatUpdated, type Lang } from '../lib/format';
+import type { Template } from '../types/template';
+
+interface Props {
+  template: Template;
+  lang?: Lang;
+}
+
+const { template, lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+
+const name = template.name;
+const description = isZh ? template.descriptionZh : template.description;
+
+const category = categories.find((c) => c.id === template.category);
+const categoryLabel = category ? (isZh ? category.labelZh : category.label) : template.category;
+
+const homeHref = linkPath(isZh ? '/zh/' : '/');
+const hostingRepo = `https://github.com/Trapar-waves/${template.githubRepo}`;
+const npmHref = `https://www.npmjs.com/package/${template.npmPackage}`;
+
+const statusLabel = (() => {
+  if (template.buildStatus === 'passing') return isZh ? '通过' : 'Passing';
+  if (template.buildStatus === 'failing') return isZh ? '失败' : 'Failing';
+  if (template.buildStatus === 'unknown') return isZh ? '未知' : 'Unknown';
+  return '—';
+})();
+const statusColor = template.buildStatus === 'passing'
+  ? 'var(--color-accent-green)'
+  : template.buildStatus === 'failing'
+    ? '#ef4444'
+    : 'var(--color-text-muted)';
+
+const facts: { label: string; value: string; color?: string }[] = [
+  { label: isZh ? '分类' : 'Category', value: categoryLabel },
+  { label: isZh ? '技术栈' : 'Tech stack', value: template.techStack.join(' · ') },
+  { label: isZh ? '许可证' : 'License', value: 'MIT' },
+  { label: 'npm', value: template.npmVersion ? `v${template.npmVersion}` : '—' },
+  { label: isZh ? '最后更新' : 'Last update', value: formatUpdated(template.updatedAt, lang) || '—' },
+  { label: isZh ? '构建状态' : 'Build status', value: statusLabel, color: statusColor },
+];
+
+const related = templates
+  .filter((t) => t.id !== template.id && t.category === template.category)
+  .slice(0, 3);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name,
+  description,
+  url: assetUrl(isZh ? `/zh/templates/${template.id}/` : `/templates/${template.id}/`),
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  ...(template.preview ? { image: assetUrl(template.preview.desktop) } : {}),
+};
+---
+
+<Layout
+  title={`${name} — Trapar Waves`}
+  description={description}
+  lang={lang}
+  image={template.ogImage}
+>
+  <Header lang={lang} />
+
+  <main id="main" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <nav aria-label={isZh ? '面包屑' : 'Breadcrumb'} class="text-sm" style="color: var(--color-text-muted);">
+      <a href={homeHref} class="hover:underline decoration-1">{isZh ? '模板' : 'Templates'}</a>
+      <span aria-hidden="true" class="mx-2">/</span>
+      <span aria-current="page" style="color: var(--color-text-secondary);">{name}</span>
+    </nav>
+
+    <header class="mt-4">
+      <h1 class="text-3xl font-bold tracking-tight font-display sm:text-4xl">{name}</h1>
+      <p class="mt-2 text-sm font-mono" style="color: var(--color-text-muted);">{template.packageName}</p>
+      <p class="mt-3 max-w-3xl text-base leading-relaxed" style="color: var(--color-text-secondary);">{description}</p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        {template.demoUrl && (
+          <a
+            href={template.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold shadow-sm transition-all duration-200 motion-reduce:transition-none hover:scale-[1.02] active:scale-[0.98] motion-reduce:hover:scale-100"
+            style="background-color: var(--color-primary); color: #ffffff;"
+          >
+            {isZh ? '在线演示' : 'Live demo'}
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 5l7 7-7 7M21 12H3" />
+            </svg>
+          </a>
+        )}
+        <a
+          href={hostingRepo}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center rounded-xl px-5 py-3 text-sm font-semibold transition-colors hover:opacity-80"
+          style="background-color: var(--color-surface); color: var(--color-text-primary); border: 1px solid var(--color-surface-border);"
+        >
+          GitHub
+        </a>
+        <a
+          href={npmHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center rounded-xl px-5 py-3 text-sm font-semibold transition-colors hover:opacity-80"
+          style="background-color: var(--color-surface); color: var(--color-text-primary); border: 1px solid var(--color-surface-border);"
+        >
+          npm
+        </a>
+      </div>
+    </header>
+
+    {template.preview && (
+      <figure class="mt-10">
+        <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_220px]">
+          <img
+            src={linkPath(template.preview.desktop)}
+            alt={`${name} template preview`}
+            width="1440"
+            height="900"
+            loading="lazy"
+            decoding="async"
+            class="w-full rounded-xl"
+            style="border: 1px solid var(--color-surface-border);"
+          />
+          {template.preview.mobile && (
+            <img
+              src={linkPath(template.preview.mobile)}
+              alt={`${name} template preview (mobile)`}
+              width="390"
+              height="844"
+              loading="lazy"
+              decoding="async"
+              class="w-full max-w-[220px] rounded-xl"
+              style="border: 1px solid var(--color-surface-border);"
+            />
+          )}
+        </div>
+        <figcaption class="mt-2 text-xs" style="color: var(--color-text-muted);">
+          {isZh ? '实时部署的模板截图。' : 'Screenshot of the deployed template.'}
+        </figcaption>
+      </figure>
+    )}
+
+    <section class="mt-12 rounded-xl p-6" style="background-color: var(--color-surface-alt); border: 1px solid var(--color-surface-border);">
+      <h2 class="text-lg font-semibold font-display">{isZh ? '开始使用' : 'Get started'}</h2>
+      <code class="mt-4 block overflow-x-auto rounded-lg px-4 py-3 text-sm font-mono" style="background-color: var(--color-surface); color: var(--color-text-primary); border: 1px solid var(--color-surface-border);">
+        <span style="color: var(--color-text-muted);">$</span> {template.installCommand}
+      </code>
+      <p class="mt-3 text-sm" style="color: var(--color-text-secondary);">
+        {isZh ? '在 CLI 询问模板时选择 ' : 'Choose '}
+        <strong style="color: var(--color-text-primary);">{template.packageName}</strong>
+        {isZh ? '。' : ' when the CLI asks which template to use.'}
+      </p>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-lg font-semibold font-display">{isZh ? '详情' : 'Facts'}</h2>
+      <dl class="mt-4 overflow-hidden rounded-xl" style="border: 1px solid var(--color-surface-border);">
+        {facts.map((fact, index) => (
+          <div class="grid grid-cols-[8rem_1fr] gap-4 px-4 py-3 text-sm sm:grid-cols-[12rem_1fr]" style={`${index === 0 ? '' : 'border-top: 1px solid var(--color-surface-border); '}${fact.color ? `color: ${fact.color};` : ''}`}>
+            <dt style="color: var(--color-text-muted);">{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    {related.length > 0 && (
+      <section class="mt-12">
+        <h2 class="text-lg font-semibold font-display">{isZh ? '同类模板' : 'More templates like this'}</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((item) => (
+            <TemplateCard template={item} lang={lang} />
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+
+  <Footer lang={lang} />
+
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+</Layout>

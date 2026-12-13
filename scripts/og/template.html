@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Trapar Waves — Open Graph card</title>
+    <style>
+      @font-face {
+        font-family: 'Space Grotesk';
+        font-weight: 600;
+        font-style: normal;
+        font-display: block;
+        src: url('../../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-600-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Inter';
+        font-weight: 400;
+        font-style: normal;
+        font-display: block;
+        src: url('../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        font-weight: 500;
+        font-style: normal;
+        font-display: block;
+        src: url('../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        background: #0f172a;
+        color: #f8fafc;
+        font-family: 'Inter', system-ui, sans-serif;
+      }
+      /* right-bottom cyan glow */
+      .glow {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 100% 100%, rgba(6, 182, 212, 0.12) 0%, rgba(6, 182, 212, 0) 62%);
+      }
+      /* background waves */
+      .waves {
+        position: absolute;
+        inset: 0;
+        color: #4f46e5;
+        opacity: 0.18;
+      }
+      .frame {
+        position: relative;
+        height: 100%;
+        padding: 56px 64px 48px;
+        display: flex;
+        flex-direction: column;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .brand img {
+        width: 72px;
+        height: 72px;
+        display: block;
+      }
+      .brand span {
+        font-family: 'Space Grotesk', system-ui, sans-serif;
+        font-weight: 600;
+        font-size: 40px;
+        letter-spacing: -0.02em;
+        color: #f8fafc;
+      }
+      .body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+        padding-right: 190px;
+        min-height: 0;
+      }
+      .title {
+        margin: 0;
+        font-family: 'Space Grotesk', system-ui, sans-serif;
+        font-weight: 600;
+        font-size: 56px;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        color: #f8fafc;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .desc {
+        margin: 0;
+        font-family: 'Inter', system-ui, sans-serif;
+        font-size: 24px;
+        line-height: 1.42;
+        color: #cbd5e1;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .pkg {
+        margin: 2px 0 0;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-weight: 500;
+        font-size: 20px;
+        color: #22d3ee;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .pkg:empty {
+        display: none;
+      }
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 14px 22px;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-weight: 500;
+        font-size: 20px;
+        color: #e2e8f0;
+        background: rgba(15, 23, 42, 0.4);
+      }
+      .site {
+        font-family: 'Inter', system-ui, sans-serif;
+        font-size: 16px;
+        color: #64748b;
+        letter-spacing: 0.01em;
+      }
+      .mascot {
+        position: absolute;
+        right: 56px;
+        bottom: 104px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid #4f46e5;
+        display: none;
+      }
+      .mascot[data-visible='true'] {
+        display: block;
+      }
+      .mascot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <svg class="waves" viewBox="0 0 1200 630" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity="1">
+        <path d="M-40 470 q 70 -60 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0" />
+        <path d="M-40 540 q 70 -60 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0" />
+        <path d="M-40 610 q 70 -60 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0" />
+      </g>
+    </svg>
+
+    <div class="frame">
+      <div class="brand">
+        <img src="../../public/logo-color.svg" alt="" width="72" height="72" />
+        <span>Trapar Waves</span>
+      </div>
+
+      <div class="body">
+        <h1 class="title" id="title">Project templates that ride the trapar.</h1>
+        <p class="desc" id="desc">Carefully crafted React, Vue, CLI, and LLM project templates on the Rstack ecosystem.</p>
+        <p class="pkg" id="pkg"></p>
+      </div>
+
+      <div class="footer">
+        <span class="chip">pnpm create trapar-waves</span>
+        <span class="site">trapar-waves.github.io/website</span>
+      </div>
+    </div>
+
+    <div class="mascot" id="mascot"><img src="../../public/mascot.png" alt="" /></div>
+
+    <script>
+      const params = new URLSearchParams(location.search);
+      const text = (key, fallback) => {
+        const value = params.get(key);
+        return value === null || value === '' ? fallback : value;
+      };
+      // textContent only — never innerHTML — so query values cannot inject markup.
+      document.getElementById('title').textContent = text('title', 'Project templates that ride the trapar.');
+      document.getElementById('desc').textContent = text(
+        'desc',
+        'Carefully crafted React, Vue, CLI, and LLM project templates on the Rstack ecosystem.'
+      );
+      document.getElementById('pkg').textContent = text('pkg', '');
+      const mascot = document.getElementById('mascot');
+      mascot.dataset.visible = params.get('mascot') === '1' ? 'true' : 'false';
+      document.fonts.ready.then(() => document.body.setAttribute('data-ready', '1'));
+    </script>
+  </body>
+</html>

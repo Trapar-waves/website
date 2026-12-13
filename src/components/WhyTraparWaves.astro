@@ -1,0 +1,64 @@
+---
+interface Props {
+  lang?: 'en' | 'zh';
+}
+
+const { lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+
+const items = isZh
+  ? [
+      {
+        title: 'Rstack 原生',
+        body: '基于 Rsbuild、Rspack 与 Rslib 构建，从一开始就运行在 Rstack 工具链上，而不是拼凑出来的组合。',
+        icon: 'M4 7h16M4 12h10M4 17h13',
+      },
+      {
+        title: '开箱即用',
+        body: 'ESLint、Husky 与 lint-staged 已配置完毕，第一次提交就是干净的。',
+        icon: 'M5 13l4 4L19 7',
+      },
+      {
+        title: '四语文档',
+        body: '每个 README 都提供 English、中文、日本語与 Русский 版本。',
+        icon: 'M3 5h18M3 12h18M3 19h18',
+      },
+    ]
+  : [
+      {
+        title: 'Rstack-native',
+        body: 'Built on Rsbuild, Rspack, and Rslib — the Rstack toolchain from the first commit, not a patchwork of leftovers.',
+        icon: 'M4 7h16M4 12h10M4 17h13',
+      },
+      {
+        title: 'Batteries included',
+        body: 'ESLint, Husky, and lint-staged are already wired up, so your first commit ships clean.',
+        icon: 'M5 13l4 4L19 7',
+      },
+      {
+        title: 'Docs in four languages',
+        body: 'Every README ships in English, 中文, 日本語, and Русский.',
+        icon: 'M3 5h18M3 12h18M3 19h18',
+      },
+    ];
+---
+
+<section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+  <h2 class="text-2xl font-semibold tracking-tight font-display sm:text-3xl">
+    {isZh ? '为什么选择 Trapar Waves' : 'Why Trapar Waves'}
+  </h2>
+  <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {items.map((item) => (
+      <div
+        class="rounded-lg p-6"
+        style="background-color: var(--color-surface); border: 1px solid var(--color-surface-border);"
+      >
+        <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+          <path d={item.icon} />
+        </svg>
+        <h3 class="mt-3 text-base font-semibold">{item.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed" style="color: var(--color-text-secondary);">{item.body}</p>
+      </div>
+    ))}
+  </div>
+</section>

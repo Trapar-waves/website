@@ -2,6 +2,19 @@
   "name": "@trapar-waves/website",
   "type": "module",
   "version": "0.0.1",
+  "private": true,
+  "description": "Showcase for Trapar Waves templates: catalog, docs, live demos, and build status.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Trapar-waves/website.git"
+  },
+  "homepage": "https://trapar-waves.github.io/website/",
+  "author": {
+    "name": "Rikka",
+    "email": "admin@rikka.cc",
+    "url": "https://github.com/Muromi-Rikka"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

@@ -1,0 +1,191 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { templates } from '../data/templates';
+import { linkPath } from '../lib/site';
+import type { Lang } from '../lib/format';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+
+const commands = [
+  'pnpm create trapar-waves',
+  'npx create-trapar-waves',
+  'pnpm dlx create-trapar-waves',
+  'bunx create-trapar-waves',
+];
+
+const steps = isZh
+  ? [
+      { title: '输入项目名', body: 'CLI 会先询问目录名，并检查该目录是否为空。' },
+      { title: '选择模板', body: '用方向键在 11 个模板中挑选一个，无需记住包名。' },
+      { title: '拉取最新 tarball', body: 'CLI 从本机配置的 npm registry 下载该模板的最新 tarball，解包并写入项目目录。' },
+    ]
+  : [
+      { title: 'Name your project', body: 'The CLI asks for a directory name and checks that it is empty.' },
+      { title: 'Pick a template', body: 'Choose one of the 11 templates with the arrow keys — no package names to remember.' },
+      { title: 'Pull the latest tarball', body: 'The CLI downloads that template’s latest tarball from the npm registry configured on your machine, then unpacks it into the project directory.' },
+    ];
+
+const afterScaffolding = isZh
+  ? [
+      { command: 'pnpm dev', body: '启动本地开发服务器。' },
+      { command: 'pnpm build', body: '产出可部署的生产构建。' },
+      { command: 'pnpm lint', body: '运行模板内置的 ESLint 配置。' },
+    ]
+  : [
+      { command: 'pnpm dev', body: 'Start the local development server.' },
+      { command: 'pnpm build', body: 'Produce a deployable production build.' },
+      { command: 'pnpm lint', body: 'Run the ESLint setup that ships with the template.' },
+    ];
+
+const troubleshooting = isZh
+  ? [
+      { title: 'registry 镜像', body: '如果使用镜像源，请确认它已同步 @trapar-waves 下的全部包：npm config set registry <url>。' },
+      { title: '网络失败', body: 'CLI 需要访问 registry。请检查代理设置，或在网络恢复后重试同一条命令。' },
+      { title: '包名不存在', body: '刚发布的版本可能需要几分钟同步到镜像；若仍失败，请确认你输入的模板名与列表一致。' },
+    ]
+  : [
+      { title: 'Registry mirrors', body: 'If you use a mirror, make sure it has synced every package under @trapar-waves: npm config set registry <url>.' },
+      { title: 'Network failures', body: 'The CLI needs registry access. Check your proxy settings, then re-run the same command once the network is back.' },
+      { title: 'Package not found', body: 'A fresh release can take a few minutes to reach a mirror. If it keeps failing, make sure the template you picked matches the list below.' },
+    ];
+
+const links = [
+  { href: 'https://github.com/Trapar-waves', label: isZh ? 'GitHub 组织' : 'GitHub organization' },
+  { href: 'https://github.com/Trapar-waves/create-trapar-waves/discussions', label: 'Discussions' },
+  { href: 'https://github.com/Trapar-waves/website/blob/master/LICENSE', label: isZh ? '许可证：MIT' : 'License: MIT' },
+];
+
+const pageTitle = isZh ? 'Trapar Waves 文档' : 'Trapar Waves Docs';
+const pageDescription = isZh
+  ? '安装、生成与运行 Trapar Waves 模板的完整说明。'
+  : 'Install, scaffold, and run any Trapar Waves template.';
+---
+
+<Layout title={`${pageTitle} — Trapar Waves`} description={pageDescription} lang={lang}>
+  <Header lang={lang} />
+
+  <main id="main" class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold tracking-tight font-display sm:text-4xl">{pageTitle}</h1>
+    <p class="mt-3 text-base leading-relaxed" style="color: var(--color-text-secondary);">{pageDescription}</p>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-semibold font-display">{isZh ? '快速开始' : 'Quick start'}</h2>
+      <p class="mt-2 text-sm" style="color: var(--color-text-secondary);">
+        {isZh ? '任选一种包管理器，在你的项目目录中运行：' : 'Pick any package manager and run it in your project directory:'}
+      </p>
+      <div class="mt-4 flex flex-col gap-2">
+        {commands.map((command) => (
+          <pre class="overflow-x-auto rounded-lg px-4 py-3 text-sm font-mono" style="background-color: var(--color-surface-alt); color: var(--color-text-primary); border: 1px solid var(--color-surface-border);"><code><span style="color: var(--color-text-muted);">$</span> {command}</code></pre>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-semibold font-display">{isZh ? '工作方式' : 'How it works'}</h2>
+      <ol class="mt-4 flex flex-col gap-3">
+        {steps.map((step, index) => (
+          <li class="rounded-lg p-5" style="background-color: var(--color-surface); border: 1px solid var(--color-surface-border);">
+            <span class="text-xs font-mono font-semibold text-primary">0{index + 1}</span>
+            <h3 class="mt-1 text-base font-semibold">{step.title}</h3>
+            <p class="mt-1 text-sm leading-relaxed" style="color: var(--color-text-secondary);">{step.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-4 rounded-lg px-4 py-3 text-sm" style="background-color: var(--color-surface-alt); color: var(--color-text-secondary); border: 1px solid var(--color-surface-border);">
+        {isZh
+          ? 'CLI 只有交互式模式，不提供 --template 之类的非交互参数。'
+          : 'The CLI is interactive only — there is no non-interactive flag such as --template.'
+        }
+      </p>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-semibold font-display">{isZh ? '模板' : 'Templates'}</h2>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full min-w-[40rem] text-left text-sm" style="border-collapse: collapse;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--color-surface-border); color: var(--color-text-muted);">
+              <th class="py-2 pr-4 font-medium">{isZh ? '名称' : 'Name'}</th>
+              <th class="py-2 pr-4 font-medium">{isZh ? '包名' : 'Package'}</th>
+              <th class="py-2 pr-4 font-medium">{isZh ? '技术栈' : 'Tech stack'}</th>
+              <th class="py-2 pr-4 font-medium">Demo</th>
+              <th class="py-2 font-medium">{isZh ? '详情' : 'Details'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {templates.map((template) => (
+              <tr style="border-bottom: 1px solid var(--color-surface-border);">
+                <td class="py-3 pr-4">{template.name}</td>
+                <td class="py-3 pr-4 font-mono text-xs" style="color: var(--color-text-muted);">{template.packageName}</td>
+                <td class="py-3 pr-4" style="color: var(--color-text-secondary);">{template.techStack.join(' · ')}</td>
+                <td class="py-3 pr-4">
+                  {template.demoUrl
+                    ? <a href={template.demoUrl} target="_blank" rel="noopener noreferrer" class="hover:underline decoration-1" style="color: var(--color-primary);">{isZh ? '打开' : 'Open'}</a>
+                    : <span style="color: var(--color-text-muted);">—</span>}
+                </td>
+                <td class="py-3">
+                  <a href={linkPath(isZh ? `/zh/templates/${template.id}/` : `/templates/${template.id}/`)} class="hover:underline decoration-1" style="color: var(--color-primary);">{isZh ? '查看' : 'View'}</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-semibold font-display">{isZh ? '生成之后' : 'After scaffolding'}</h2>
+      <ul class="mt-4 flex flex-col gap-2">
+        {afterScaffolding.map((item) => (
+          <li class="flex flex-col gap-1 text-sm sm:flex-row sm:items-baseline sm:gap-3">
+            <code class="font-mono" style="color: var(--color-text-primary);">{item.command}</code>
+            <span style="color: var(--color-text-secondary);">{item.body}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-sm" style="color: var(--color-text-secondary);">
+        {isZh ? '每个模板都已自带 .gitignore，无需另外生成。' : 'Every template already ships its own .gitignore, so nothing extra needs generating.'}
+      </p>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-semibold font-display">{isZh ? '环境要求' : 'Requirements'}</h2>
+      <ul class="mt-3 flex flex-col gap-2 text-sm" style="color: var(--color-text-secondary);">
+        <li>Node.js ≥ 24</li>
+        <li>{isZh ? 'pnpm、npm 或 bun 任一包管理器。' : 'Any one of pnpm, npm, or bun.'}</li>
+      </ul>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-semibold font-display">{isZh ? '常见问题' : 'Troubleshooting'}</h2>
+      <div class="mt-4 flex flex-col gap-3">
+        {troubleshooting.map((item) => (
+          <div class="rounded-lg p-5" style="background-color: var(--color-surface); border: 1px solid var(--color-surface-border);">
+            <h3 class="text-base font-semibold">{item.title}</h3>
+            <p class="mt-1 text-sm leading-relaxed" style="color: var(--color-text-secondary);">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-semibold font-display">{isZh ? '链接' : 'Links'}</h2>
+      <ul class="mt-3 flex flex-col gap-2 text-sm">
+        {links.map((link) => (
+          <li>
+            <a href={link.href} target="_blank" rel="noopener noreferrer" class="hover:underline decoration-1" style="color: var(--color-primary);">{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+
+  <Footer lang={lang} />
+</Layout>

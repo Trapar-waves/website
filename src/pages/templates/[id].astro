@@ -1,0 +1,17 @@
+---
+import TemplateDetail from '../../components/TemplateDetail.astro';
+import { templates } from '../../data/templates';
+import { fetchTemplatesWithData } from '../../lib/data';
+
+export function getStaticPaths() {
+  return templates.map((template) => ({
+    params: { id: template.id },
+    props: { template },
+  }));
+}
+
+const templatesWithData = await fetchTemplatesWithData();
+const detailed = templatesWithData.find((t) => t.id === Astro.params.id) ?? Astro.props.template;
+---
+
+<TemplateDetail template={detailed} lang="en" />

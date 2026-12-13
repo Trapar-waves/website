@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Trapar Waves icon renderer</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        background: transparent;
+      }
+      body[data-bg='ink'] {
+        background: #0f172a;
+      }
+      .mark {
+        display: block;
+        line-height: 0;
+      }
+      .mark svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body data-bg="transparent">
+    <div class="mark" id="mark">
+      <!-- inline copy of public/logo-color.svg (no <img>: file:// would not colour-render reliably) -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Trapar Waves">
+        <g transform="rotate(-12 18 48)" fill="none" stroke-width="5" stroke-linecap="round">
+          <path d="M6 27 q 8 -3 16 0 t 16 0 t 16 0" stroke="#4F46E5" />
+          <path d="M6 41 q 8 -3 16 0 t 16 0 t 16 0" stroke="#06B6D4" opacity=".6" />
+          <path d="M6 55 q 8 -3 16 0 t 16 0 t 16 0" stroke="#4F46E5" />
+        </g>
+        <rect x="34" y="6" width="26" height="9" rx="4.5" fill="#06B6D4" transform="rotate(20 47 10.5)" />
+      </svg>
+    </div>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const size = Number(params.get('size')) || 512;
+      const bg = params.get('bg') === 'ink' ? 'ink' : 'transparent';
+      const ratio = Number(params.get('ratio')) || 0.82;
+      document.body.dataset.bg = bg;
+      const mark = document.getElementById('mark');
+      const side = Math.round(size * ratio);
+      mark.style.width = `${side}px`;
+      mark.style.height = `${side}px`;
+    </script>
+  </body>
+</html>
