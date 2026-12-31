@@ -27,7 +27,7 @@
     "@fontsource/space-grotesk": "^6.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.5",
-    "lucide": "^1.97.0",
+    "lucide": "^1.98.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
