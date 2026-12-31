@@ -12,14 +12,14 @@ importers:
         specifier: ^3.7.8
         version: 3.7.8
       '@fontsource/inter':
-        specifier: ^6.0.1
-        version: 6.0.1
+        specifier: ^6.0.2
+        version: 6.0.2
       '@fontsource/jetbrains-mono':
-        specifier: ^6.0.1
-        version: 6.0.1
+        specifier: ^6.0.2
+        version: 6.0.2
       '@fontsource/space-grotesk':
-        specifier: ^6.0.1
-        version: 6.0.1
+        specifier: ^6.0.2
+        version: 6.0.2
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.2(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -244,14 +244,14 @@ packages:
   '@emnapi/wasi-threads@2.2.0':
     resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
-  '@fontsource/inter@6.0.1':
-    resolution: {integrity: sha512-OEfXjNhEHDwkhyLHPWjk3ru0vV65JPP8eL5ga9n28bENQk7YPkkSOzcHwOkuFECruvrKhT1j0a7ezGOVhdIGwg==}
+  '@fontsource/inter@6.0.2':
+    resolution: {integrity: sha512-lQb2D94cYgDZBCXDv8N9LUyogl7BaUOoCsn1moNssfGnNXQ0tb237OOjIor8CbF4j6i0QGPwn1pLi501eKofog==}
 
-  '@fontsource/jetbrains-mono@6.0.1':
-    resolution: {integrity: sha512-MDLianKJH5ftjBiobI6ZkzSiAbdjudgtSSw2EcNQcktx0mAYdhfcVa1fQIE91Fd0Ii9BU7kYCO1LlPbAZr6PKQ==}
+  '@fontsource/jetbrains-mono@6.0.2':
+    resolution: {integrity: sha512-aXZcShfPkEzCVVQ5qytl3U+IpYH70vXWp7Cw9BNW3fjpUG+6euNo+kmub1sE/wBV6iNXe07/1HbqFSXIzJYu2Q==}
 
-  '@fontsource/space-grotesk@6.0.1':
-    resolution: {integrity: sha512-wnAy4EByT3+hvfRbGhoFWUJqwiypadw+KqMK6OBS/qz+NhKRYKG5zIiEzCHrCsADFgDN9tQuk75Y9CB0Pqws1A==}
+  '@fontsource/space-grotesk@6.0.2':
+    resolution: {integrity: sha512-8gK8Ap75z//mHyxKNRoMByYel89sJ421bC9p1PDShgcqIWnrtr3PoSZOVSxVL/2OMxNBskpc5UR4D7EzWCTWgQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1770,11 +1770,11 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
-  '@fontsource/inter@6.0.1': {}
+  '@fontsource/inter@6.0.2': {}
 
-  '@fontsource/jetbrains-mono@6.0.1': {}
+  '@fontsource/jetbrains-mono@6.0.2': {}
 
-  '@fontsource/space-grotesk@6.0.1': {}
+  '@fontsource/space-grotesk@6.0.2': {}
 
   '@img/colour@1.1.0':
     optional: true
